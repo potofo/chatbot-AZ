@@ -279,10 +279,10 @@ if(prompt):
         response_agent += '  \n  \n'
         for i in range(len(results['ids'])-1, -1, -1):
             if results['distances'][i][0] < distance_threshold:
-                response_agent += 'reffer:' + \
+                response_agent = str(response_agent) + 'reffer:' + \
                     '[' + results['metadatas'][i][0]['title'] + '](' + \
                     results['metadatas'][i][0]['url'] + ')' +\
-                    '(chunk:' + results['metadatas'][i][0]['chunk'] + ' ' + \
+                    '(chunk:' + str(results['metadatas'][i][0]['chunk']) + ' ' + \
                      'LastUpdate:' + results['metadatas'][i][0]['date'] + ')' + \
                     '\n'
         async_message.markdown(response_agent)
